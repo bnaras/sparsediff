@@ -22,6 +22,7 @@ Each constructor returns an expression handle.
   [`sd_sin()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
   [`sd_cos()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
   [`sd_tan()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
+  [`sd_atan()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
   [`sd_sinh()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
   [`sd_tanh()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
   [`sd_asinh()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
@@ -53,6 +54,7 @@ Each constructor returns an expression handle.
   [`sd_rel_entr()`](https://bnaras.github.io/sparsediff/reference/sparsediff-bivariate.md)
   [`sd_rel_entr_first_scalar()`](https://bnaras.github.io/sparsediff/reference/sparsediff-bivariate.md)
   [`sd_rel_entr_second_scalar()`](https://bnaras.github.io/sparsediff/reference/sparsediff-bivariate.md)
+  [`sd_atan2()`](https://bnaras.github.io/sparsediff/reference/sparsediff-bivariate.md)
   : Bivariate atoms
 - [`sd_prod()`](https://bnaras.github.io/sparsediff/reference/sparsediff-reduction.md)
   [`sd_prod_axis_zero()`](https://bnaras.github.io/sparsediff/reference/sparsediff-reduction.md)
@@ -100,4 +102,8 @@ Hessian) or CSR form (full Hessian).
   [`sd_init_hessian()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md)
   [`sd_hessian()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md)
   [`sd_get_hessian()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md)
+  [`sd_jacobian_eval()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md)
+  [`sd_hessian_eval()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md)
+  [`sd_jacobian_csr()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md)
+  [`sd_hessian_csr()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md)
   : Sparse derivative oracle

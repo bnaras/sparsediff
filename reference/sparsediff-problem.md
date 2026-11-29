@@ -53,7 +53,7 @@ for their side effect and return `NULL` invisibly.
 ## Details
 
 The typical lifecycle is: build expressions with the `sd_*`
-constructors, assemble them with `sd_problem()`, initialise the
+constructors, assemble them with `sd_problem()`, initialize the
 derivative structures once
 ([`sd_init_derivatives`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md)
 and friends), then evaluate the objective/constraints and their sparse

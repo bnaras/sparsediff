@@ -18,14 +18,14 @@ at any primal point,
 - the lower-triangular **Lagrangian Hessian** (in COO form).
 
 This is a low-level backend: the intended user is a higher-level
-modelling layer such as **CVXR**, not an analyst writing models by hand.
+modeling layer such as **CVXR**, not an analyst writing models by hand.
 The walk-through below shows the moving parts.
 
 ``` r
 
 library(sparsediff)
 engine_version()
-#> [1] "0.6.1"
+#> [1] "0.10.0"
 ```
 
 ## Building an expression graph
@@ -60,7 +60,7 @@ entries), `0` (down rows), `1` (across columns).
 
 prob <- sd_problem(objective = obj, constraints = list(g1), verbose = FALSE)
 
-# initialise the (structural) derivative layout once
+# initialize the (structural) derivative layout once
 sd_init_derivatives(prob)
 sd_init_jacobian_coo(prob)
 sd_init_hessian_coo(prob)
@@ -160,8 +160,8 @@ sd_objective_forward(prob2, u)        # re-evaluated, no rebuild
 
 ## Where to go next
 
-The full atom catalogue is grouped in the reference index: leaves,
+The full atom catalog is grouped in the reference index: leaves,
 elementwise, affine/shape, bivariate, product-reduction, and
-parameter/constant-matrix atoms. For modelling at a higher level, see
+parameter/constant-matrix atoms. For modeling at a higher level, see
 **CVXR**, which uses sparsediff as the derivative backend for its DNLP
 solver path.

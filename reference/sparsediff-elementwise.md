@@ -11,6 +11,7 @@ sd_log(c)
 sd_sin(c)
 sd_cos(c)
 sd_tan(c)
+sd_atan(c)
 sd_sinh(c)
 sd_tanh(c)
 sd_asinh(c)
@@ -47,6 +48,10 @@ An expression handle.
 
   trigonometric functions.
 
+- `sd_atan`:
+
+  the inverse tangent.
+
 - `sd_sinh`, `sd_tanh`, `sd_asinh`, `sd_atanh`:
 
   hyperbolic and inverse-hyperbolic functions.
@@ -74,6 +79,13 @@ An expression handle.
 - `sd_neg`:
 
   negation \\-x\\.
+
+The atoms with a restricted domain, `sd_log`, `sd_entr`, `sd_tan` and
+`sd_atanh`, take a variable
+([`sd_variable`](https://bnaras.github.io/sparsediff/reference/sparsediff-leaves.md))
+as their argument, not a composite expression; anything else is an
+error. A modeling layer introduces a variable for the argument, as
+'CVXPY' and CVXR do.
 
 ## See also
 

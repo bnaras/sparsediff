@@ -26,6 +26,10 @@ sd_get_jacobian(prob)
 sd_init_hessian(prob)
 sd_hessian(prob, obj_w, w)
 sd_get_hessian(prob)
+sd_jacobian_eval(prob)
+sd_hessian_eval(prob, obj_w, w)
+sd_jacobian_csr(prob)
+sd_hessian_csr(prob)
 ```
 
 ## Arguments
@@ -68,6 +72,19 @@ sd_get_hessian(prob)
   w_i \nabla^2 g_i\\ (after `sd_init_hessian`); the `sd_get_*` forms
   return the matrix as last evaluated, without re-evaluating it.
 
+- `sd_jacobian_eval`, `sd_hessian_eval`:
+
+  evaluate the constraint Jacobian, or the full Lagrangian Hessian, into
+  the engine's storage (after `sd_init_derivatives` and a forward pass);
+  called for their side effect, they return `NULL` invisibly.
+
+- `sd_jacobian_csr`, `sd_hessian_csr`:
+
+  the same CSR list, read from the engine's storage as last evaluated
+  (after `sd_init_derivatives`). In 'sparsediffpy' these are views that
+  follow later evaluations; here they are copies, so read again after
+  `sd_jacobian_eval` or `sd_hessian_eval`.
+
 - `sd_objective_forward`:
 
   the scalar objective value at `u`.
@@ -100,11 +117,14 @@ sd_get_hessian(prob)
 Evaluation is ordered: a forward pass first (`sd_objective_forward` /
 `sd_constraint_forward`) populates the node values at `u`, after which
 `sd_gradient`, `sd_jacobian_values` and `sd_hessian_values` read them.
-Sparsity patterns are structural — fixed once the corresponding
-`sd_init_*` routine has run — so they are queried once and reused, while
-the values are recomputed at each new point. Row and column indices are
-0-based (the engine convention; a higher-level modeling layer such as
-CVXR translates them to 1-based as needed).
+The Hessian also reads values left by the gradient and the Jacobian, so
+evaluate those at the point before the Hessian (the order in which a
+nonlinear solver calls them); a Hessian evaluated without them is wrong,
+with no error. Sparsity patterns are structural — fixed once the
+corresponding `sd_init_*` routine has run — so they are queried once and
+reused, while the values are recomputed at each new point. Row and
+column indices are 0-based (the engine convention; a higher-level
+modeling layer such as CVXR translates them to 1-based as needed).
 
 ## See also
 

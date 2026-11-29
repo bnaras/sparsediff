@@ -34,6 +34,11 @@ An expression handle.
 
   row-wise products (reduce across columns).
 
+The argument must be a variable
+([`sd_variable`](https://bnaras.github.io/sparsediff/reference/sparsediff-leaves.md)),
+not a composite expression: the engine differentiates the product of a
+variable only. A composite argument is an error.
+
 ## See also
 
 [`sparsediff-affine`](https://bnaras.github.io/sparsediff/reference/sparsediff-affine.md)

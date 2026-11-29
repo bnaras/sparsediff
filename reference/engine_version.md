@@ -11,11 +11,11 @@ engine_version()
 
 ## Value
 
-A character scalar, e.g. `"0.6.1"`.
+A character scalar, e.g. `"0.10.0"`.
 
 ## Examples
 
 ``` r
 engine_version()
-#> [1] "0.6.1"
+#> [1] "0.10.0"
 ```

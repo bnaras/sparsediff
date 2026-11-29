@@ -1,5 +1,73 @@
 # Changelog
 
+## sparsediff 0.10.0
+
+- The bundled SparseDiffEngine moves from 0.6.1 to 0.10.0, the release
+  that ‘sparsediffpy’ 0.10.x and ‘CVXPY’ 1.9.4 use. Since 0.8.0 the
+  engine keeps its sparse linear algebra in a separate library,
+  ‘sparsediff_linalg’ (0.7.0 here), which is bundled with it.
+- Fixed: a parametric problem re-evaluated after
+  [`sd_update_params()`](https://bnaras.github.io/sparsediff/reference/sparsediff-problem.md)
+  returned values computed from the old parameter values when the
+  parameter sat under
+  [`sd_hstack()`](https://bnaras.github.io/sparsediff/reference/sparsediff-affine.md)
+  or
+  [`sd_vstack()`](https://bnaras.github.io/sparsediff/reference/sparsediff-affine.md)
+  (engine fix [\#113](https://github.com/bnaras/sparsediff/issues/113)).
+  For a modeling layer this meant that re-solving such a parametric
+  nonlinear problem after changing a parameter returned the previous
+  solution, reported as optimal.
+- Fixed: wrong Hessians when one expression node is used by several
+  parents, in
+  [`sd_add()`](https://bnaras.github.io/sparsediff/reference/sparsediff-affine.md),
+  [`sd_elementwise_mult()`](https://bnaras.github.io/sparsediff/reference/sparsediff-bivariate.md)
+  and
+  [`sd_matmul()`](https://bnaras.github.io/sparsediff/reference/sparsediff-bivariate.md)
+  (engine fixes
+  [\#159](https://github.com/bnaras/sparsediff/issues/159),
+  [\#169](https://github.com/bnaras/sparsediff/issues/169)). A shared
+  node is now also evaluated once per pass, not once per parent
+  ([\#172](https://github.com/bnaras/sparsediff/issues/172)).
+- Faster: initializing the derivatives of a problem with many
+  constraints (22 s to 0.3 s for 4000 scalar constraints), and
+  [`sd_power()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
+  avoids `pow()` for squares and reciprocals
+  ([\#171](https://github.com/bnaras/sparsediff/issues/171)).
+- New atoms
+  [`sd_atan()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
+  and
+  [`sd_atan2()`](https://bnaras.github.io/sparsediff/reference/sparsediff-bivariate.md).
+- New
+  [`sd_jacobian_eval()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md),
+  [`sd_hessian_eval()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md),
+  [`sd_jacobian_csr()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md)
+  and
+  [`sd_hessian_csr()`](https://bnaras.github.io/sparsediff/reference/sparsediff-oracle.md):
+  evaluate and read the compressed-sparse-row derivatives as separate
+  steps, as in ‘sparsediffpy’ 0.10. Every low-level ‘sparsediffpy’
+  0.10.0 function has an `sd_*` counterpart
+  ([`?sparsediff`](https://bnaras.github.io/sparsediff/reference/sparsediff-package.md)).
+- [`sd_log()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md),
+  [`sd_entr()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md),
+  [`sd_tan()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
+  and
+  [`sd_atanh()`](https://bnaras.github.io/sparsediff/reference/sparsediff-elementwise.md)
+  now require a variable as their argument, as the engine does since
+  0.7.0; a composite argument is an error. A modeling layer introduces a
+  variable for it, as ‘CVXPY’ and ‘CVXR’ do.
+- [`sd_prod()`](https://bnaras.github.io/sparsediff/reference/sparsediff-reduction.md),
+  [`sd_prod_axis_zero()`](https://bnaras.github.io/sparsediff/reference/sparsediff-reduction.md)
+  and
+  [`sd_prod_axis_one()`](https://bnaras.github.io/sparsediff/reference/sparsediff-reduction.md)
+  now check that their argument is a variable; the error used to come
+  later, when the derivatives were initialized, without naming the atom.
+- Fixed:
+  [`sd_quad_over_lin()`](https://bnaras.github.io/sparsediff/reference/sparsediff-bivariate.md)
+  returned wrong derivatives, with no error, when its denominator was a
+  composite expression, a vector, or the numerator itself. The
+  denominator must be a scalar variable different from the numerator,
+  and anything else is now an error.
+
 ## sparsediff 0.6.1
 
 CRAN release: 2026-10-06
