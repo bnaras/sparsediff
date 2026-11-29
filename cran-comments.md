@@ -1,28 +1,34 @@
 ## Submission
 
-This release updates the bundled SparseDiffEngine C library from 0.3.0 to 0.6.1.
-The package version moves from 0.4.0 to 0.6.1 so that it matches the bundled
-engine version from now on; there are no releases in between.
+This release updates the bundled SparseDiffEngine C library from 0.6.1 to
+0.10.0, the release that 'sparsediffpy' 0.10.x and 'CVXPY' 1.9.4 use. The
+package version follows the engine version, so it moves from 0.6.1 to 0.10.0;
+there are no releases in between.
 
-The update fixes a crash (bus error) and a silently wrong result after a
-parameter update, both in the bundled engine, and a compile failure on Linux
-systems with glibc 2.36 or older.
+Since 0.8.0 the engine keeps its sparse linear algebra in a separate library,
+'sparsediff_linalg', which is bundled with it. It has the same authors and
+license as the engine, and inst/COPYRIGHTS lists it.
+
+The update fixes silently wrong results in the bundled engine: stale values
+after a parameter update, and wrong Hessians when an expression is shared by
+several parents.
 
 ## Test environments
 
-* local macOS (aarch64), R 4.6.1: `R CMD check --as-cran`
-* Debian 12 (glibc 2.36, gcc 12), R 4.2.2: `R CMD check`; also an
-  AddressSanitizer build of the package running the test suite
-* rocker/r-devel-san (x86_64, gcc UBSAN), R-devel: `R CMD check --as-cran`
-* win-builder: to be run before upload
+* local macOS (aarch64), R 4.6.2: `R CMD check --as-cran`
+* win-builder, R-devel
+* Alpine Linux 3.24 (musl, gcc 15.2), R-devel r91005 built with the
+  config.site of CRAN's musl checks: `R CMD check --as-cran`
+* Fedora 44 (x86_64, gcc 16.2), R-devel r91005 built with gcc ASAN and UBSAN
+  using the config.site of CRAN's memtests: `R CMD check --as-cran`
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes on local macOS.
+0 errors | 0 warnings | 0 notes on local macOS and on win-builder.
 
-The Debian 12 and r-devel-san containers reported only findings about the
-containers themselves (no locale, pandoc, checkbashisms, knitr or rmarkdown
-installed there). No sanitizer reports.
+The two Linux containers each reported one WARNING, "compilation flags used",
+listing only flags that come from the config.site R was built with. No
+sanitizer reports.
 
 ## Downstream dependencies
 

@@ -10,7 +10,8 @@ third-party libraries from bundled source.
 
 
 1. SparseDiffEngine (C sparse differentiation backend) -- src/sparsediffengine/
-   Copyright 2026 Daniel Cederberg and William Zhang.
+   Copyright 2026 Daniel Cederberg and William Zhang; one header
+   (include/Timer.h) Copyright 2025 Daniel Cederberg.
    Apache License, Version 2.0. Full text: src/sparsediffengine/LICENSE
 
    This is the same C library wrapped by the 'sparsediffpy' Python package and
