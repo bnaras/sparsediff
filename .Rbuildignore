@@ -7,6 +7,11 @@
 ^src/sparsediffengine/\.github$
 ^src/sparsediffengine/\.clang-format$
 ^src/sparsediffengine/CMakeLists\.txt$
+^src/sparsediffengine/sparsediff_linalg/\.git.*$
+^src/sparsediffengine/sparsediff_linalg/tests$
+^src/sparsediffengine/sparsediff_linalg/\.github$
+^src/sparsediffengine/sparsediff_linalg/\.clang-format$
+^src/sparsediffengine/sparsediff_linalg/CMakeLists\.txt$
 ^\.github$
 ^_pkgdown\.yml$
 ^docs$
