@@ -31,7 +31,7 @@ jobs:
 
       - uses: actions/checkout@v6
         with:
-          submodules: true
+          submodules: recursive
 
       # RD is the sanitizer R-devel; /usr/bin/R in this image is a different R
       # with a different library tree, so everything goes through RD.
